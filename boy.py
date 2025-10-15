@@ -45,6 +45,8 @@ class Auto_Run:
         if self.boy.x < 0 or self.boy.x > 800:
             self.boy.face_dir *= -1
             self.boy.dir = self.boy.face_dir
+        if get_time() - self.boy.auto_run_time > 5.0:
+            self.boy.state_machine.handle_state_event(("TIMEOUT", None))
 
     def draw(self):
         if self.boy.face_dir == 1:  # right
@@ -143,7 +145,7 @@ class Boy:
                 self.IDLE : {time_out: self.SLEEP, right_key_down: self.RUN, left_key_down: self.RUN, right_key_up : self.RUN, left_key_up: self.RUN,
                              a_key_down: self.AUTO_RUN},
                 self.RUN : {right_key_down : self.IDLE, left_key_down : self.IDLE, right_key_up : self.IDLE, left_key_up: self.IDLE},
-                self.AUTO_RUN : {}
+                self.AUTO_RUN : {time_out : self.IDLE}
             }
         )
 
