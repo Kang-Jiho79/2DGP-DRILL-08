@@ -38,6 +38,9 @@ class Auto_Run:
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
         self.boy.x += self.boy.dir * 10
+        if self.boy.x < 0 or self.boy.x > 800:
+            self.boy.face_dir *= -1
+            self.boy.dir = self.boy.face_dir
 
     def draw(self):
         pass
