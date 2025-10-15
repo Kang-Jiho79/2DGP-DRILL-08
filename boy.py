@@ -145,7 +145,7 @@ class Boy:
                 self.IDLE : {time_out: self.SLEEP, right_key_down: self.RUN, left_key_down: self.RUN, right_key_up : self.RUN, left_key_up: self.RUN,
                              a_key_down: self.AUTO_RUN},
                 self.RUN : {right_key_down : self.IDLE, left_key_down : self.IDLE, right_key_up : self.IDLE, left_key_up: self.IDLE},
-                self.AUTO_RUN : {time_out : self.IDLE}
+                self.AUTO_RUN : {time_out : self.IDLE, right_key_down: self.RUN, left_key_down: self.RUN}
             }
         )
 
