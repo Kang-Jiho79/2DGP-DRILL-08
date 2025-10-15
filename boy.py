@@ -37,6 +37,7 @@ class Auto_Run:
 
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
+        self.boy.x += self.boy.dir * 10
 
     def draw(self):
         pass
