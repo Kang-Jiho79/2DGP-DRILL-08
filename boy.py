@@ -36,7 +36,7 @@ class Auto_Run:
         pass
 
     def do(self):
-        pass
+        self.boy.frame = (self.boy.frame + 1) % 8
 
     def draw(self):
         pass
