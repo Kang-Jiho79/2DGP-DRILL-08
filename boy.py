@@ -1,5 +1,5 @@
 from pico2d import load_image, get_time
-from sdl2 import SDL_KEYDOWN, SDLK_SPACE, SDLK_RIGHT, SDL_KEYUP, SDLK_LEFT
+from sdl2 import SDL_KEYDOWN, SDLK_SPACE, SDLK_RIGHT, SDL_KEYUP, SDLK_LEFT, SDLK_a
 
 from state_machine import StateMachine
 
@@ -23,6 +23,9 @@ def left_key_down(state_event):
 
 def left_key_up(state_event):
     return state_event[0] == 'INPUT' and state_event[1].type == SDL_KEYUP and state_event[1].key == SDLK_LEFT
+
+def a_key_down(state_event):
+    return state_event[0] == 'INPUT' and state_event[1].type == SDL_KEYDOWN and state_event[1].key == SDLK_a
 
 class Auto_Run:
 
@@ -133,10 +136,11 @@ class Boy:
         self.RUN = Run(self)
         self.AUTO_RUN = Auto_Run(self)
         self.state_machine = StateMachine(
-            self.AUTO_RUN,
+            self.IDLE,
             {
                 self.SLEEP : {space_key_down: self.IDLE},
-                self.IDLE : {time_out: self.SLEEP, right_key_down: self.RUN, left_key_down: self.RUN, right_key_up : self.RUN, left_key_up: self.RUN},
+                self.IDLE : {time_out: self.SLEEP, right_key_down: self.RUN, left_key_down: self.RUN, right_key_up : self.RUN, left_key_up: self.RUN,
+                             a_key_down: self.AUTO_RUN},
                 self.RUN : {right_key_down : self.IDLE, left_key_down : self.IDLE, right_key_up : self.IDLE, left_key_up: self.IDLE},
                 self.AUTO_RUN : {}
             }
