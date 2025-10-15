@@ -34,6 +34,7 @@ class Auto_Run:
 
     def enter(self, motivation_event):
         self.boy.dir = self.boy.face_dir
+        self.boy.auto_run_time = get_time()
 
     def exit(self, motivation_event):
         pass
