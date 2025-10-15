@@ -30,7 +30,7 @@ class Auto_Run:
         self.boy = boy
 
     def enter(self, motivation_event):
-        pass
+        self.boy.dir = self.boy.face_dir
 
     def exit(self, motivation_event):
         pass
@@ -43,7 +43,12 @@ class Auto_Run:
             self.boy.dir = self.boy.face_dir
 
     def draw(self):
-        pass
+        if self.boy.face_dir == 1:  # right
+            self.boy.image.clip_composite_draw(self.boy.frame * 100, 100, 100, 100, 0, "", self.boy.x,
+                                               self.boy.y + 25, 200, 200)
+        else:  # face_dir == -1: # left
+            self.boy.image.clip_composite_draw(self.boy.frame * 100, 0, 100, 100, 0, "", self.boy.x,
+                                               self.boy.y + 25, 200, 200)
 
 
 class Run:
@@ -128,11 +133,12 @@ class Boy:
         self.RUN = Run(self)
         self.AUTO_RUN = Auto_Run(self)
         self.state_machine = StateMachine(
-            self.IDLE,
+            self.AUTO_RUN,
             {
                 self.SLEEP : {space_key_down: self.IDLE},
                 self.IDLE : {time_out: self.SLEEP, right_key_down: self.RUN, left_key_down: self.RUN, right_key_up : self.RUN, left_key_up: self.RUN},
-                self.RUN : {right_key_down : self.IDLE, left_key_down : self.IDLE, right_key_up : self.IDLE, left_key_up: self.IDLE}
+                self.RUN : {right_key_down : self.IDLE, left_key_down : self.IDLE, right_key_up : self.IDLE, left_key_up: self.IDLE},
+                self.AUTO_RUN : {}
             }
         )
 
