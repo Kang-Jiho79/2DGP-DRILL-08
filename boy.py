@@ -24,6 +24,24 @@ def left_key_down(state_event):
 def left_key_up(state_event):
     return state_event[0] == 'INPUT' and state_event[1].type == SDL_KEYUP and state_event[1].key == SDLK_LEFT
 
+class Auto_Run:
+
+    def __init__(self, boy):
+        self.boy = boy
+
+    def enter(self, motivation_event):
+        pass
+
+    def exit(self, motivation_event):
+        pass
+
+    def do(self):
+        pass
+
+    def draw(self):
+        pass
+
+
 class Run:
 
     def __init__(self, boy):
@@ -104,6 +122,7 @@ class Boy:
         self.IDLE = Idle(self)
         self.SLEEP = Sleep(self)    #새로운 Sleep 상태 추가
         self.RUN = Run(self)
+        self.AUTO_RUN = Auto_Run(self)
         self.state_machine = StateMachine(
             self.IDLE,
             {
