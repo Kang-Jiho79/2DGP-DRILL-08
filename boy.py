@@ -116,7 +116,7 @@ class Idle:
 
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
-        if get_time()-self.boy.wait_start_time > 1000.0:
+        if get_time()-self.boy.wait_start_time > 5.0:
             # IDLE 2초 경과하면, StateMachine에게 TIMEOUT 이벤트 전달
             self.boy.state_machine.handle_state_event(("TIMEOUT", None))
 
